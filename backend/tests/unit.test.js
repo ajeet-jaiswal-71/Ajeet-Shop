@@ -52,5 +52,5 @@ describe('unauthenticated access (no DB needed)', () => {
     expect(r.status).toBe(422); expect(r.body.errors.length).toBeGreaterThan(0);
   });
   test('404 envelope for unknown route', async () => { const r = await request(app).get('/api/nothing'); expect(r.status).toBe(404); expect(r.body.success).toBe(false); });
-  test('business config is public', async () => { const r = await request(app).get('/api/config/business'); expect(r.status).toBe(200); expect(r.body.data.whatsappLink).toMatch(/wa\.me\/919458344385/); });
+  test('business config is public', async () => { const r = await request(app).get('/api/config/business'); expect(r.status).toBe(200); expect(r.body.data.whatsappLink).toMatch(/wa\.me\/917456067529/); });
 });

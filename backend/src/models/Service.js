@@ -13,7 +13,10 @@ const fieldSchema = new Schema(
 
 const schema = new Schema(
   {
+    sku: { type: String, trim: true, uppercase: true, unique: true, sparse: true },
     name: { type: String, required: true, unique: true, trim: true },
+    rate: { type: Number, min: 0, default: null },
+    rateUnit: { type: String, trim: true, default: '' },
     category: { type: String, enum: ['printing', 'digital', 'other'], default: 'other', index: true },
     description: { type: String, default: '', trim: true },
     active: { type: Boolean, default: true, index: true },

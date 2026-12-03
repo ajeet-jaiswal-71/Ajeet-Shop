@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, MapPin, Phone, Mail } from 'lucide-react';
+import { Menu, X, MapPin, Phone, Mail, MessageCircle } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useBusiness } from '../context/BusinessContext';
 
@@ -18,8 +18,8 @@ export default function PublicLayout({ variant = 'shop' }) {
   const { user, isAdmin, logout } = useAuth();
   const b = useBusiness();
   const nav = useNavigate();
-  const link = 'rounded-md px-3 py-2 text-sm font-medium text-slate-600 hover:text-brand-700';
-  const active = ({ isActive }) => `${link} ${isActive ? 'text-brand-700' : ''}`;
+  const link = 'rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-brand-50 hover:text-brand-700';
+  const active = ({ isActive }) => `${link} ${isActive ? 'bg-brand-50 text-brand-700' : ''}`;
   const close = () => setOpen(false);
 
   const items = variant === 'shop'
@@ -29,9 +29,9 @@ export default function PublicLayout({ variant = 'shop' }) {
   return (
     <div className="flex min-h-screen flex-col">
       <ScrollToHash />
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
+      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-          <Link to={variant === 'shop' ? '/shop' : '/catering'} className="text-lg font-bold text-brand-700" onClick={close}>
+          <Link to={variant === 'shop' ? '/shop' : '/catering'} className="font-display text-lg font-bold text-brand-800" onClick={close}>
             {variant === 'shop' ? b.name : b.cateringName}
           </Link>
           <button className="md:hidden" aria-label="Menu" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
@@ -55,16 +55,17 @@ export default function PublicLayout({ variant = 'shop' }) {
         </div>
       </header>
       <main className="flex-1"><Outlet /></main>
-      <footer className="border-t border-slate-200 bg-white">
-        <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 text-sm text-slate-600 md:grid-cols-3">
-          <div><p className="font-semibold text-slate-900">{b.name}</p><p>Printing, Documentation, Digital Services &amp; Catering Equipment Rental</p></div>
-          <p className="flex gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0" /><span>{b.address.join(', ')}</span></p>
-          <div className="space-y-1">
-            <p className="flex gap-2"><Phone className="h-4 w-4" />{b.phones.join(' / ')}</p>
-            <p className="flex gap-2"><Mail className="h-4 w-4" />{b.email}</p>
+      <footer className="bg-slate-900 text-slate-300">
+        <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 text-sm md:grid-cols-3">
+          <div><p className="font-display text-lg font-semibold text-white">{b.name}</p><p className="mt-1 text-slate-400">Printing, Documentation, Digital Services &amp; Catering Equipment Rental</p></div>
+          <p className="flex gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent-400" /><span>{b.address.join(', ')}</span></p>
+          <div className="space-y-1.5">
+            <p className="flex gap-2"><Phone className="h-4 w-4 text-accent-400" />Mobile: <a href={`tel:+91${b.phones[0]}`} className="hover:text-white">{b.phones.join(' / ')}</a></p>
+            <p className="flex gap-2"><MessageCircle className="h-4 w-4 text-accent-400" />WhatsApp: <a href={b.whatsappLink} target="_blank" rel="noopener noreferrer" className="hover:text-white">{b.whatsapp}</a></p>
+            <p className="flex gap-2"><Mail className="h-4 w-4 text-accent-400" /><a href={`mailto:${b.email}`} className="hover:text-white">{b.email}</a></p>
           </div>
         </div>
-        <p className="border-t py-3 text-center text-xs text-slate-500">&copy; {new Date().getFullYear()} {b.name}. Owner: {b.owner}</p>
+        <p className="border-t border-slate-800 py-4 text-center text-xs text-slate-500">&copy; {new Date().getFullYear()} {b.name}. Owner: {b.owner}</p>
       </footer>
     </div>
   );

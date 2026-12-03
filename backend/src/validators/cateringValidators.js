@@ -1,6 +1,9 @@
 const { z, objectId, phone, date } = require('./common');
 
+const sku = z.string().trim().max(40).transform((v) => v || undefined).optional();
+
 exports.equipmentSchema = z.object({
+  sku,
   name: z.string().trim().min(2).max(100),
   category: z.enum(['bhati', 'chari', 'kadai', 'patila', 'other']).default('other'),
   description: z.string().trim().max(500).default(''),

@@ -9,6 +9,9 @@ const field = z.object({
 });
 
 const base = {
+  sku: z.string().trim().max(40).transform((v) => v || undefined).optional(),
+  rate: z.coerce.number().min(0).nullable().optional(),
+  rateUnit: z.string().trim().max(40).optional(),
   name: z.string().trim().min(2).max(100),
   category: z.enum(['printing', 'digital', 'other']),
   description: z.string().trim().max(500).default(''),

@@ -36,13 +36,18 @@ const env = {
     password: process.env.EMAIL_PASSWORD,
     from: process.env.EMAIL_FROM || process.env.SHOP_EMAIL,
   },
+  // Every admin notification (new customer, new request) and overdue alert goes to ALL of these.
+  notifyEmails: (
+    process.env.NOTIFY_EMAILS ||
+    "ajeetjayswal71@gmail.com,ajaditya1908@gmail.com"
+  )
+    .split(",")
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean),
   alerts: {
     overdueEveryHours: Number(process.env.OVERDUE_ALERT_EVERY_HOURS) || 6,
-    adminEmail:
-      process.env.ADMIN_ALERT_EMAIL ||
-      process.env.SHOP_EMAIL ||
-      "ajeetjayswal71@gmail.com",
   },
+  resetTokenMinutes: Number(process.env.RESET_TOKEN_MINUTES) || 30,
   business: {
     name: "Ajeet Digital Services",
     cateringName: "Ajeet Catering Services",
@@ -54,14 +59,14 @@ const env = {
       "Dehradun",
       "Uttarakhand - 248007",
     ],
-    whatsapp: process.env.SHOP_WHATSAPP_NUMBER || "9458344385",
-    phones: [
-      process.env.SHOP_PHONE_1 || "9458344385",
-      process.env.SHOP_PHONE_2 || "7456067529",
-    ],
+    whatsapp: process.env.SHOP_WHATSAPP_NUMBER || "7456067529",
+    phones: [process.env.SHOP_PHONE_1 || "9458344385", process.env.SHOP_PHONE_2]
+      .filter(Boolean),
     email: process.env.SHOP_EMAIL || "ajeetjayswal71@gmail.com",
     mapsUrl: process.env.MAPS_URL || "",
   },
 };
+
+env.alerts.adminEmail = env.notifyEmails.join(", "); // kept for the admin panel display
 
 module.exports = env;

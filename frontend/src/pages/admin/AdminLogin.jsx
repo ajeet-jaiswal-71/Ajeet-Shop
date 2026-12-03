@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { getErrorMessage } from '../../services/api';
 import { Alert, Field } from '../../components/ui';
@@ -22,6 +22,7 @@ export default function AdminLogin() {
         <Alert>{err}</Alert>
         <Field label="Email" error={errors.email?.message}><input type="email" className="input" {...register('email', { required: 'Email is required' })} /></Field>
         <Field label="Password" error={errors.password?.message}><input type="password" className="input" {...register('password', { required: 'Password is required' })} /></Field>
+        <div className="text-right"><Link className="text-sm font-medium text-brand-700 hover:underline" to="/shop/forgot-password">Forgot password?</Link></div>
         <button className="btn-primary w-full" disabled={isSubmitting}>{isSubmitting ? 'Signing in...' : 'Login'}</button>
       </form>
     </div>

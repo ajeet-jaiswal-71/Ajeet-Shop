@@ -84,10 +84,14 @@ async function publicEquipment() {
   const items = await listEquipment({ includeInactive: false });
   return items.map((e) => ({
     _id: e._id,
+    sku: e.sku,
     name: e.name,
     category: e.category,
     description: e.description,
     imageUrl: e.imageUrl,
+    rate: e.defaultRate,
+    rateUnit: "per day",
+    quantity: e.totalQuantity,
     ...(e.showAvailability ? { inStock: e.available > 0 } : {}),
   }));
 }

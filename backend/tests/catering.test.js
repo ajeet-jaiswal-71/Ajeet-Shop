@@ -86,11 +86,14 @@ describe('catering', () => {
     expect((await api().get('/api/catering/rentals').query({ status: 'open' }).set(auth(token))).body.data.items).toHaveLength(0);
   });
 
-  test('public equipment hides quantities', async () => {
+  test('public equipment shows rate and quantity but hides internal stock figures', async () => {
     const { kadai } = await setup();
     const res = await api().get('/api/catering/public/equipment');
     expect(res.status).toBe(200);
     expect(res.body.data.items[0].name).toBe('Kadai');
+    expect(res.body.data.items[0]).toMatchObject({ rateUnit: 'per day' });
+    expect(typeof res.body.data.items[0].rate).toBe('number');
+    expect(typeof res.body.data.items[0].quantity).toBe('number');
     expect(JSON.stringify(res.body)).not.toMatch(/totalQuantity|rented|available/);
     expect(kadai).toBeTruthy();
   });

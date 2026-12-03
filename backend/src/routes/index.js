@@ -10,7 +10,12 @@ const {
 } = require("../middleware/auth");
 const validate = require("../middleware/validate");
 const { uploadFiles } = require("../middleware/upload");
-const { registerSchema, loginSchema } = require("../validators/authValidators");
+const {
+  registerSchema,
+  loginSchema,
+  forgotPasswordSchema,
+  resetPasswordSchema,
+} = require("../validators/authValidators");
 const {
   serviceSchema,
   activeSchema,
@@ -52,6 +57,18 @@ router.post(
   authLimiter,
   validate(loginSchema),
   auth.adminLogin,
+);
+router.post(
+  "/auth/forgot-password",
+  authLimiter,
+  validate(forgotPasswordSchema),
+  auth.forgotPassword,
+);
+router.post(
+  "/auth/reset-password",
+  authLimiter,
+  validate(resetPasswordSchema),
+  auth.resetPassword,
 );
 router.post("/auth/logout", authenticate, auth.logout);
 router.get("/auth/me", authenticate, auth.me);

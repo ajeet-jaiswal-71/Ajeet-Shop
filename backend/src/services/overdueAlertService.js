@@ -42,7 +42,7 @@ async function runOnce({ force = false, now = new Date() } = {}) {
   const list = docs.map((d) => rentals.present(d, now));
   const text = formatDigest(list);
   const emailOk = await email.send({
-    to: env.alerts.adminEmail,
+    to: env.notifyEmails,
     subject: `OVERDUE: ${list.length} catering rental(s) not returned`,
     text,
   });

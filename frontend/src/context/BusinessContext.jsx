@@ -5,8 +5,8 @@ import { getBusiness } from '../services/serviceApi';
 const FALLBACK = {
   name: 'Ajeet Digital Services', cateringName: 'Ajeet Catering Services', owner: 'Ajeet Kumar Jaiswal',
   address: ['Front of Tons Food Park', 'Nanda Ki Chowki', 'Sudhowala', 'Dehradun', 'Uttarakhand - 248007'],
-  whatsapp: '9458344385', phones: ['9458344385', '7456067529'], email: 'ajeetjayswal71@gmail.com',
-  whatsappLink: 'https://wa.me/919458344385', mapsUrl: '', limits: { maxFileSizeMb: 10, maxFiles: 5 },
+  whatsapp: '7456067529', phones: ['9458344385'], email: 'ajeetjayswal71@gmail.com',
+  whatsappLink: 'https://wa.me/917456067529', mapsUrl: '', limits: { maxFileSizeMb: 10, maxFiles: 5 },
 };
 const BusinessContext = createContext(FALLBACK);
 export const useBusiness = () => useContext(BusinessContext);

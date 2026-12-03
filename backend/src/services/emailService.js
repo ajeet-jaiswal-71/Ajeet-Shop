@@ -22,11 +22,12 @@ function getTransporter() {
 }
 
 async function send({ to, subject, text }) {
-  if (env.isTest || !configured() || !to) return false;
+  const list = [].concat(to || []).filter(Boolean);
+  if (env.isTest || !configured() || !list.length) return false;
   try {
     await getTransporter().sendMail({
       from: env.email.from,
-      to,
+      to: list,
       subject,
       text,
     });
@@ -45,7 +46,7 @@ const notifyNewRequest = (req, serviceName) =>
       text: `Hello ${req.contact.name},\n\nWe have received your request ${req.requestId} for ${serviceName}. You can track it from your dashboard.\n\n- ${env.business.name}`,
     }),
     send({
-      to: env.business.email,
+      to: env.notifyEmails,
       subject: `New service request ${req.requestId}`,
       text: `New request ${req.requestId} (${serviceName}) from ${req.contact.name}, phone ${req.contact.phone}.`,
     }),
@@ -63,4 +64,25 @@ const notifyStatusChanged = (req, serviceName) =>
     }\n\n- ${env.business.name}`,
   });
 
-module.exports = { send, notifyNewRequest, notifyStatusChanged, configured };
+const notifyNewCustomer = (user) =>
+  send({
+    to: env.notifyEmails,
+    subject: `New customer registered: ${user.name}`,
+    text: `A new customer just registered on ${env.business.name}.\n\nName: ${user.name}\nPhone: ${user.phone}\nEmail: ${user.email}`,
+  });
+
+const sendPasswordReset = ({ user, link }) =>
+  send({
+    to: user.email,
+    subject: "Reset your password",
+    text: `Hello ${user.name},\n\nWe received a request to reset your password. Open this link to choose a new one (valid for ${env.resetTokenMinutes} minutes):\n\n${link}\n\nIf you did not ask for this, you can ignore this email - your password will not change.\n\n- ${env.business.name}`,
+  });
+
+module.exports = {
+  send,
+  notifyNewRequest,
+  notifyStatusChanged,
+  notifyNewCustomer,
+  sendPasswordReset,
+  configured,
+};

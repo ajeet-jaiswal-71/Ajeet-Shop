@@ -5,6 +5,7 @@ const mongoose = require("mongoose");
 const User = require("./models/User");
 const Service = require("./models/Service");
 const CateringEquipment = require("./models/CateringEquipment");
+const catalog = require("./data/catalog.json"); // SKUs, rates and quantities - edit this file by hand
 
 const n = (key, label, required = true) => ({
   key,
@@ -125,13 +126,6 @@ const SERVICES = [
   ],
 ];
 
-const EQUIPMENT = [
-  ["Bhati", "bhati", "Heavy-duty cooking bhati for catering events.", 5, 300],
-  ["Chari", "chari", "Large cooking chari.", 10, 100],
-  ["Kadai", "kadai", "Large catering kadai.", 10, 150],
-  ["Patila", "patila", "Large patila (cooking pot).", 10, 200],
-];
-
 (async () => {
   try {
     if (env.isProd && !process.env.SEED_ADMIN_PASSWORD)
@@ -160,28 +154,35 @@ const EQUIPMENT = [
         { $setOnInsert: { name, category, description, fields, active: true } },
         { upsert: true },
       );
-    for (const [
-      name,
-      category,
-      description,
-      totalQuantity,
-      defaultRate,
-    ] of EQUIPMENT)
-      await CateringEquipment.updateOne(
+    // Shop services: the list above is created once; sku / rate / rateUnit are always synced from catalog.json.
+    for (const { sku, name, rate, rateUnit } of catalog.shop)
+      await Service.updateOne(
         { name },
-        {
-          $setOnInsert: {
-            name,
-            category,
-            description,
-            totalQuantity,
-            defaultRate,
-          },
-        },
-        { upsert: true },
+        { $set: { sku, rate, rateUnit: rateUnit || "" } },
       );
+
+    // Catering equipment: catalog.json is the source of truth for sku, rate, quantity and active.
+    // "replaces" renames an older record (e.g. the old "Kadai") instead of creating a duplicate.
+    for (const item of catalog.catering) {
+      const existing =
+        (await CateringEquipment.findOne({ sku: item.sku })) ||
+        (await CateringEquipment.findOne({ name: item.name })) ||
+        (item.replaces &&
+          (await CateringEquipment.findOne({ name: item.replaces })));
+      const data = {
+        sku: item.sku,
+        name: item.name,
+        category: item.category || "other",
+        description: item.description || "",
+        totalQuantity: item.quantity,
+        defaultRate: item.rate,
+        active: item.active !== false,
+      };
+      if (existing) await existing.set(data).save();
+      else await CateringEquipment.create(data);
+    }
     console.log(
-      `Seeded ${SERVICES.length} services and ${EQUIPMENT.length} equipment types.`,
+      `Seeded ${SERVICES.length} services and ${catalog.catering.length} equipment items (rates/SKUs from src/data/catalog.json).`,
     );
   } catch (err) {
     console.error("Seed failed:", err.message);

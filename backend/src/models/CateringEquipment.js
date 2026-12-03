@@ -2,6 +2,7 @@ const { Schema, model } = require("mongoose");
 
 const schema = new Schema(
   {
+    sku: { type: String, trim: true, uppercase: true, unique: true, sparse: true },
     name: { type: String, required: true, unique: true, trim: true },
     category: {
       type: String,

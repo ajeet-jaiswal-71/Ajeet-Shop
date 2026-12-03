@@ -1,0 +1,43 @@
+{
+  "_readme": [
+    "Is file me har item ka SKU, rate aur quantity aap khud manually daal/badal sakte ho.",
+    "Badalne ke baad terminal me chalao:  npm run seed   (backend folder me)  -> database update ho jayega.",
+    "Rates abhi sirf example (placeholder) hain - apne asli rate daalo.",
+    "SKU unique hona chahiye (har item ka alag). Naya item add karne ke liye ek object copy karke neeche paste karo.",
+    "Catering rate = per day (rate x quantity x din). 'active': false karoge to item website se hat jayega."
+  ],
+
+  "catering": [
+    { "sku": "CAT-BHT-001", "name": "Bhati", "replaces": "Bhati", "category": "bhati", "description": "Heavy-duty cooking bhati for catering events.", "quantity": 5, "rate": 300, "active": true },
+    { "sku": "CAT-CHR-001", "name": "Chari", "replaces": "Chari", "category": "chari", "description": "Large cooking chari.", "quantity": 10, "rate": 100, "active": true },
+
+    { "sku": "CAT-KDI-S", "name": "Kadai - Small", "replaces": "Kadai", "category": "kadai", "description": "Small catering kadai (about 10 kg).", "quantity": 10, "rate": 100, "active": true },
+    { "sku": "CAT-KDI-M", "name": "Kadai - Medium", "category": "kadai", "description": "Medium catering kadai (about 20 kg).", "quantity": 10, "rate": 150, "active": true },
+    { "sku": "CAT-KDI-L", "name": "Kadai - Large", "category": "kadai", "description": "Large catering kadai (about 40 kg).", "quantity": 6, "rate": 250, "active": true },
+
+    { "sku": "CAT-PTL-S", "name": "Patila - Small", "replaces": "Patila", "category": "patila", "description": "Small patila (cooking pot), about 20 litre.", "quantity": 10, "rate": 100, "active": true },
+    { "sku": "CAT-PTL-M", "name": "Patila - Medium", "category": "patila", "description": "Medium patila (cooking pot), about 50 litre.", "quantity": 10, "rate": 200, "active": true },
+    { "sku": "CAT-PTL-L", "name": "Patila - Large", "category": "patila", "description": "Large patila (cooking pot), about 100 litre.", "quantity": 6, "rate": 300, "active": true },
+
+    { "sku": "CAT-TWA-001", "name": "Tawa", "category": "other", "description": "Large tawa for rotis and parathas.", "quantity": 4, "rate": 100, "active": true },
+    { "sku": "CAT-JHR-001", "name": "Jhara (Skimmer)", "category": "other", "description": "Large steel jhara for frying and serving.", "quantity": 10, "rate": 20, "active": true },
+    { "sku": "CAT-KRC-001", "name": "Karchi (Ladle)", "category": "other", "description": "Long-handle serving karchi.", "quantity": 20, "rate": 20, "active": true },
+    { "sku": "CAT-PRT-001", "name": "Parat", "category": "other", "description": "Steel parat for kneading and serving.", "quantity": 15, "rate": 50, "active": true }
+  ],
+
+  "shop": [
+    { "sku": "SHP-BW-PRINT", "name": "B&W Printout", "rate": 2, "rateUnit": "per page" },
+    { "sku": "SHP-PHOTOCOPY", "name": "Photocopy", "rate": 2, "rateUnit": "per page" },
+    { "sku": "SHP-LAMINATION", "name": "Lamination", "rate": 20, "rateUnit": "per document" },
+    { "sku": "SHP-PASSPORT-PHOTO", "name": "Passport Size Photo", "rate": 60, "rateUnit": "per set" },
+    { "sku": "SHP-AADHAAR-PRINT", "name": "Aadhaar Print", "rate": 20, "rateUnit": "per print" },
+    { "sku": "SHP-PAN-NEW", "name": "PAN Registration", "rate": 150, "rateUnit": "per application" },
+    { "sku": "SHP-PAN-UPDATE", "name": "PAN Update", "rate": 150, "rateUnit": "per application" },
+    { "sku": "SHP-BINDING", "name": "Binding", "rate": 50, "rateUnit": "onwards" },
+    { "sku": "SHP-SCANNING", "name": "Document Scanning", "rate": 10, "rateUnit": "per document" },
+    { "sku": "SHP-FORM-FILLING", "name": "Online Form Filling", "rate": 100, "rateUnit": "per form" },
+    { "sku": "SHP-PROJECT-FILE", "name": "Project File Making", "rate": 500, "rateUnit": "onwards" },
+    { "sku": "SHP-FRONT-PAGE", "name": "College Front Page", "rate": 50, "rateUnit": "per page" },
+    { "sku": "SHP-HINDI-TYPING", "name": "Hindi Typing", "rate": 30, "rateUnit": "per page" }
+  ]
+}

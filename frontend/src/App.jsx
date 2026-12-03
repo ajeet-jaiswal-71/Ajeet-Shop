@@ -5,7 +5,7 @@ import { AdminRoute, ProtectedRoute } from './components/RouteGuards';
 import Landing from './pages/Landing';
 import ShopHome from './pages/shop/ShopHome';
 import Contact from './pages/shop/Contact';
-import { Login, Register } from './pages/shop/AuthPages';
+import { Login, Register, ForgotPassword, ResetPassword } from './pages/shop/AuthPages';
 import RequestService from './pages/shop/RequestService';
 import RequestSuccess from './pages/shop/RequestSuccess';
 import Dashboard from './pages/shop/Dashboard';
@@ -39,6 +39,8 @@ export default function App() {
         <Route path="contact" element={<Contact />} />
         <Route path="login" element={<Login />} />
         <Route path="register" element={<Register />} />
+        <Route path="forgot-password" element={<ForgotPassword />} />
+        <Route path="reset-password" element={<ResetPassword />} />
         <Route path="request" element={<ProtectedRoute><RequestService /></ProtectedRoute>} />
         <Route path="request/success" element={<ProtectedRoute><RequestSuccess /></ProtectedRoute>} />
         <Route path="dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />

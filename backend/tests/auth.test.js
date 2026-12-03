@@ -51,4 +51,41 @@ describe('auth', () => {
     const adminToken = await createAdmin();
     expect((await api().get('/api/admin/dashboard').set(auth(adminToken))).status).toBe(200);
   });
+
+  test('forgot password gives the same answer for unknown emails and sets no token', async () => {
+    const User = require('../src/models/User');
+    const known = await registerCustomer({ email: 'known@example.com' });
+    const a = await api().post('/api/auth/forgot-password').send({ email: 'known@example.com' });
+    const b = await api().post('/api/auth/forgot-password').send({ email: 'nobody@example.com' });
+    expect(a.status).toBe(200);
+    expect(b.status).toBe(200);
+    expect(a.body.message).toBe(b.body.message);
+    const u = await User.findOne({ email: known.body.email }).select('+resetPasswordHash +resetPasswordExpires');
+    expect(u.resetPasswordHash).toBeTruthy();
+    expect(JSON.stringify(a.body)).not.toMatch(/token|resetPasswordHash/);
+  });
+
+  test('reset password: valid token works once, new password logs in, old one does not', async () => {
+    const User = require('../src/models/User');
+    const authService = require('../src/services/authService');
+    const { body } = await registerCustomer({ email: 'reset@example.com' });
+    const token = await authService.issueResetToken(await User.findOne({ email: body.email }));
+    const res = await api().post('/api/auth/reset-password').send({ token, password: 'NewPassw0rd' });
+    expect(res.status).toBe(200);
+    expect((await api().post('/api/auth/login').send({ email: body.email, password: 'NewPassw0rd' })).status).toBe(200);
+    expect((await api().post('/api/auth/login').send({ email: body.email, password: body.password })).status).toBe(401);
+    expect((await api().post('/api/auth/reset-password').send({ token, password: 'AnotherPass1' })).status).toBe(400);
+  });
+
+  test('reset password rejects expired, bad and weak input', async () => {
+    const User = require('../src/models/User');
+    const authService = require('../src/services/authService');
+    const { body } = await registerCustomer({ email: 'exp@example.com' });
+    const user = await User.findOne({ email: body.email });
+    const token = await authService.issueResetToken(user);
+    await User.updateOne({ _id: user._id }, { resetPasswordExpires: new Date(Date.now() - 1000) });
+    expect((await api().post('/api/auth/reset-password').send({ token, password: 'NewPassw0rd' })).status).toBe(400);
+    expect((await api().post('/api/auth/reset-password').send({ token: 'a'.repeat(64), password: 'NewPassw0rd' })).status).toBe(400);
+    expect((await api().post('/api/auth/reset-password').send({ token, password: 'short' })).status).toBe(400);
+  });
 });

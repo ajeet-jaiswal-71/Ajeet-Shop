@@ -6,6 +6,8 @@ const schema = new Schema(
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
     phone: { type: String, required: true, trim: true },
     passwordHash: { type: String, required: true, select: false },
+    resetPasswordHash: { type: String, select: false },
+    resetPasswordExpires: { type: Date, select: false },
     role: { type: String, enum: ['customer', 'admin'], default: 'customer', index: true },
   },
   { timestamps: true }
@@ -14,6 +16,8 @@ const schema = new Schema(
 schema.set('toJSON', {
   transform: (_doc, ret) => {
     delete ret.passwordHash;
+    delete ret.resetPasswordHash;
+    delete ret.resetPasswordExpires;
     delete ret.__v;
     return ret;
   },
